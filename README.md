@@ -1,63 +1,126 @@
-# php-validation
-Teste Técnico
+# PHP Validation - CRUD de Clientes com API REST
 
-# Teste para à vaga de Desenvolvedor Full Stack
+Este projeto implementa uma aplicação **Full Stack** com o framework **Laravel** e um banco de dados relacional (MySQL ou Postgres) para o cadastro de clientes. Além do CRUD, a aplicação também oferece funcionalidades como autenticação de usuários, filtragem e ordenação de registros, validação de formulários e exclusão em massa.
 
-Olá caro desenvolvedor, nesse teste analisaremos seu conhecimento geral e inclusive velocidade de desenvolvimento.
+## Funcionalidades
 
-## Instruções
+### 1. **CRUD de Clientes**
+- **Criar Cliente:** Permite o cadastro de novos clientes, com validação de campos obrigatórios e senha confirmada.
+- **Editar Cliente:** Permite editar os dados de um cliente existente.
+- **Excluir Cliente:** Exclusão de clientes individualmente ou em massa (soft delete).
+- **Listar Clientes:** Listagem de clientes com paginação e filtragem (por nome e email).
+- **Validação:** Todos os campos obrigatórios são validados, incluindo email único e senha confirmada.
+- **Status Ativo/Inativo:** Permite ativar ou desativar clientes para controle de acesso.
 
-O desafio consiste em implementar uma aplicação web utilizando o framework PHP Laravel, um banco de dados relacional (Mysql ou Postgres), que terá como finalidade o cadastro de clientes em nossa base de dados.
+### 2. **Autenticação de Usuário**
+- **Login e Logout:** Implementação de autenticação para clientes com verificação de email e senha.
+- **Verificação de Conta Ativa:** Cliente precisa estar com a conta ativa para realizar o login.
+- **Tokens de Autenticação:** Utilização de **Sanctum** para autenticação via token, permitindo o login sem manter a sessão.
 
-Sua aplicação deve possuir:
+### 3. **API REST**
+- **Rotas RESTful:** A aplicação expõe uma API para todos os CRUDs listados, permitindo interações via HTTP com formato **JSON**.
+- **Login/Logout via API:** O login e logout também podem ser realizados via API, retornando um **token** para autenticação.
 
-- CRUD de clientes:
-  - Criar, editar, excluir e listar cadastros.
-- Um cliente pode se cadastrar apenas uma vez e com verificação de recaptcha no momento do cadastro.
-- Deve ser ser possível "ativar" e "desativar" o cliente, evitando assim no caso de ¨desativar¨ o mesmo que ele não consiga logar na aplicação.
-- Cada CRUD:
-  - Deve ser filtrável e ordenável por qualquer campo, e possuir paginação de 20 itens.
-  - Deve possuir formulários para criação e atualização de seus cadastros.
-  - Deve permitir a deleção de qualquer cliente.
-  - Implementar validações de campos obrigatórios e tipos de dados.
+### 4. **Deleção em Massa**
+- **Deleção Individual:** Exclui clientes individualmente com confirmação via modal.
+- **Deleção em Massa:** Permite a exclusão de múltiplos clientes de uma vez, sem a necessidade de seleção individual.
 
-## Banco de dados
+### 5. **Alteração de Itens por Página**
+- O usuário pode escolher a quantidade de itens exibidos por página na listagem de clientes.
 
-- O banco de dados deve ser criado ou editado utilizando Migrations do framework Laravel.
+### 6. **Testes Unitários**
+- **Testes de CRUD:** Testes automatizados para validar criação, edição e exclusão de clientes.
+- **Testes de API:** Validação das rotas da API para garantir que os dados estejam sendo manipulados corretamente.
+- **Testes de Autenticação:** Testes para garantir que o login e logout funcionem como esperado.
 
-## Tecnologias a serem utilizadas
+## Tecnologias Utilizadas
 
-Devem ser utilizadas as seguintes tecnologias:
+- **Laravel:** Framework PHP para desenvolvimento de APIs e aplicação web.
+- **MySQL/Postgres:** Banco de dados relacional para persistência de dados.
+- **Docker:** Ambiente de desenvolvimento configurado para facilitar o setup do projeto.
+- **Sanctum:** Utilizado para autenticação via token.
+- **JavaScript e AJAX:** Para funcionalidades de busca e deleção dinâmica no frontend.
+- **Bootstrap:** Framework CSS para estruturação e design da interface.
+- **Postman:** Usado para testar as APIs e interações com a aplicação.
 
-- HTML
-- CSS
-- Javascript
-- Framework Laravel (PHP)
-- Docker (construção do ambiente de desenvolvimento)
-- Mysql ou Postgres
+## Instalação e Execução
 
-## Entrega
+1. **Clonar o Repositório**
+    ```bash
+    git clone https://github.com/seu-usuario/php-validation.git
+    cd php-validation
+    ```
 
-- Para iniciar o teste, faça um fork deste repositório; **Se você apenas clonar o repositório não vai conseguir fazer push.**
-- Crie uma branch com o seu nome completo;
-- Altere o arquivo README.md com as informações necessárias para executar o seu teste (comandos, migrations, seeds, etc);
-- Depois de finalizado, envie-nos o pull request;
+2. **Configuração do Ambiente Docker**
 
-## Bônus
+   O projeto utiliza o **Docker** para facilitar o ambiente de desenvolvimento. Para rodar o projeto no seu ambiente local, use o seguinte comando:
 
-- API Rest JSON para todos os CRUDS listados acima.
-- Permitir deleção em massa de itens nos CRUDs.
-- Permitir que o usuário mude o número de itens por página.
-- Implementar autenticação de usuário na aplicação.
-- Testes unitários
+    ```bash
+    ./vendor/bin/sail up
+    ```
 
-## O que iremos analisar
+   Isso iniciará os containers necessários para o funcionamento da aplicação.
 
-- Organização do código;
-- Aplicação de design patterns;
-- Aplicação de testes;
-- Separação de módulos e componentes;
-- Legibilidade;
-- Criação do ambiente com Docker.
+3. **Configuração do Banco de Dados**
 
-### Boa sorte!
+   Crie o banco de dados no MySQL/Postgres de sua escolha e atualize o arquivo `.env` com as credenciais corretas.
+
+4. **Rodando as Migrations**
+
+   Após a configuração do banco de dados, execute as migrations para criar as tabelas necessárias:
+
+    ```bash
+    ./vendor/bin/sail artisan migrate
+    ```
+
+5. **Seeding do Banco de Dados (Opcional)**
+
+   Para popular o banco de dados com alguns dados de exemplo, use o comando:
+
+    ```bash
+    ./vendor/bin/sail artisan db:seed
+    ```
+
+6. **Acessando a Aplicação**
+
+   Após iniciar os containers e rodar as migrations, a aplicação estará disponível em:
+
+    ```
+    http://localhost
+    ```
+
+7. **Testando a API no Postman**
+
+   Acesse as coleções do **Postman** para testar as APIs. O arquivo de coleção está disponível no diretório `Postman` deste projeto.
+
+   **Coleções Disponíveis:**
+  - `login.json`: Utilizada para testar o processo de login e logout via API.
+  - `client-api-collection.json`: Coleção com todas as rotas para o CRUD de clientes, permitindo testes completos do sistema de gestão de clientes.
+
+   Para realizar as requisições via **Postman**, basta importar os arquivos de coleção mencionados.
+
+## Testes
+
+1. **Executando Testes**
+
+   Para rodar os testes unitários e de integração:
+
+    ```bash
+    ./vendor/bin/sail test
+    ```
+
+2. **Testes Implementados**
+
+  - CRUD de Clientes
+  - Autenticação de Usuários
+  - Deleção em Massa
+  - Testes de API (Criar, Editar, Excluir e Listar Clientes)
+  - Testes de Login e Logout
+
+## Considerações Finais
+
+Este projeto foi desenvolvido com as melhores práticas de programação, utilizando **Laravel** para estruturar a aplicação e garantir uma experiência de usuário fluida e eficiente. A API foi construída de maneira RESTful para garantir que a aplicação possa ser facilmente integrada com outras plataformas.
+
+---
+
+Se precisar de algo mais, estou à disposição para ajudar!

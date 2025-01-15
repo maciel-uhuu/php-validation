@@ -1,0 +1,135 @@
+{
+    "info": {
+        "_postman_id": "f92d89a9-df69-4bc8-b735-fb85e4b4d4b0",
+        "name": "Client API Collection",
+        "description": "Coleção de APIs para gerenciamento de clientes.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Listar Clientes",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost/api/clients?per_page=10&search={{search}}&sort_by={{sort_by}}&order={{order}}",
+                    "host": ["http://localhost"],
+                    "path": ["api", "clients"],
+                    "query": [
+                        {
+                            "key": "per_page",
+                            "value": "10"
+                        },
+                        {
+                            "key": "search",
+                            "value": "{{search}}"
+                        },
+                        {
+                            "key": "sort_by",
+                            "value": "{{sort_by}}"
+                        },
+                        {
+                            "key": "order",
+                            "value": "{{order}}"
+                        }
+                    ]
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    }
+                ]
+            },
+            "response": []
+        },
+        {
+            "name": "Criar Cliente",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost/api/clients",
+                    "host": ["http://localhost"],
+                    "path": ["api", "clients"]
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john.doe@example.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\",\n    \"is_active\": true\n}"
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Atualizar Cliente",
+            "request": {
+                "method": "PUT",
+                "url": {
+                    "raw": "http://localhost/api/clients/{{client_id}}",
+                    "host": ["http://localhost"],
+                    "path": ["api", "clients", "{{client_id}}"]
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"John Doe Updated\",\n    \"email\": \"john.doe.updated@example.com\"\n}"
+                }
+            },
+            "response": []
+        },
+        {
+            "name": "Deletar Cliente",
+            "request": {
+                "method": "DELETE",
+                "url": {
+                    "raw": "http://localhost/api/clients/{{client_id}}",
+                    "host": ["http://localhost"],
+                    "path": ["api", "clients", "{{client_id}}"]
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    }
+                ]
+            },
+            "response": []
+        },
+        {
+            "name": "Deletar Clientes em Massa",
+            "request": {
+                "method": "DELETE",
+                "url": {
+                    "raw": "http://localhost/api/clients/mass-delete",
+                    "host": ["http://localhost"],
+                    "path": ["api", "clients", "mass-delete"]
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"ids\": [1, 2, 3]\n}"
+                }
+            },
+            "response": []
+        }
+    ]
+}
