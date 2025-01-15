@@ -1,0 +1,49 @@
+{
+    "info": {
+        "_postman_id": "some-unique-id",
+        "name": "Auth API Collection",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Login",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost/api/login",
+                    "host": ["http://localhost"],
+                    "path": ["api", "login"]
+                },
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"email\": \"john.doe@example.com\", \"password\": \"password123\"}"
+                }
+            }
+        },
+        {
+            "name": "Logout",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost/api/logout",
+                    "host": ["http://localhost"],
+                    "path": ["api", "logout"]
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text"
+                    }
+                ]
+            }
+        }
+    ]
+}
