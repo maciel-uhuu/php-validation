@@ -1,0 +1,10 @@
+{
+    "compilerOptions": {
+        "baseUrl": ".",
+        "paths": {
+            "@/*": ["resources/js/*"]
+        },
+        "lib": ["es2016", "DOM"]
+    },
+    "exclude": ["node_modules", "public"]
+}

@@ -1,63 +1,105 @@
-# php-validation
-Teste Técnico
+# Teste Dev: Gabriel Camacho
 
-# Teste para à vaga de Desenvolvedor Full Stack
+## Descrição
 
-Olá caro desenvolvedor, nesse teste analisaremos seu conhecimento geral e inclusive velocidade de desenvolvimento.
+Esse projeto é o resultado do teste para vaga de Developer. Foi usada como tecnologias principais PHP (Laravel) postgreSQL, nodejs e vuejs.
 
-## Instruções
+### Foi entregue no prazo:
 
-O desafio consiste em implementar uma aplicação web utilizando o framework PHP Laravel, um banco de dados relacional (Mysql ou Postgres), que terá como finalidade o cadastro de clientes em nossa base de dados.
+- Registro de clientes (validado unicidade do usuario e recaptcha v3).
+- Excluir clientes (Incluindo deleção em masa).
+- Listar clientes + filtros + paginação.
+- Ativar / desativar clientes.
+- Login / Logout (os clientes desativados não podem logar)
 
-Sua aplicação deve possuir:
+### Foi entregado fora do prazo:
+- Readme com instruções para rodar o projeto.
+- Configuração para container Docker criado com Laravel sail.
+- Formulario para criar / editar clientes (logica criada com bug no frontend)
 
-- CRUD de clientes:
-  - Criar, editar, excluir e listar cadastros.
-- Um cliente pode se cadastrar apenas uma vez e com verificação de recaptcha no momento do cadastro.
-- Deve ser ser possível "ativar" e "desativar" o cliente, evitando assim no caso de ¨desativar¨ o mesmo que ele não consiga logar na aplicação.
-- Cada CRUD:
-  - Deve ser filtrável e ordenável por qualquer campo, e possuir paginação de 20 itens.
-  - Deve possuir formulários para criação e atualização de seus cadastros.
-  - Deve permitir a deleção de qualquer cliente.
-  - Implementar validações de campos obrigatórios e tipos de dados.
+## Requerimentos
 
-## Banco de dados
+- PHP >= 7.4
+- Composer
+- Node.js
+- Docker
+- Docker Compose
 
-- O banco de dados deve ser criado ou editado utilizando Migrations do framework Laravel.
+## Instalação
 
-## Tecnologias a serem utilizadas
+1. Clonar repositorio:
+    ```sh
+    git clone https://github.com/kbo025/php-validation-teste-tecnico-laravel/tree/Gabriel-Camacho
+    cd your-project
+    ```
 
-Devem ser utilizadas as seguintes tecnologias:
+2. Copiar o arquivo .env.example em .env
+    ```sh
+    cp .env.example .env
+    ```
 
-- HTML
-- CSS
-- Javascript
-- Framework Laravel (PHP)
-- Docker (construção do ambiente de desenvolvimento)
-- Mysql ou Postgres
+3. Atualice o .env como for necesario
+    ```ini
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=database_name
+    DB_USERNAME=username
+    DB_PASSWORD=password
+    ```
 
-## Entrega
+4. Instalar dependencias de php:
+    ```sh
+    composer install
+    ```
 
-- Para iniciar o teste, faça um fork deste repositório; **Se você apenas clonar o repositório não vai conseguir fazer push.**
-- Crie uma branch com o seu nome completo;
-- Altere o arquivo README.md com as informações necessárias para executar o seu teste (comandos, migrations, seeds, etc);
-- Depois de finalizado, envie-nos o pull request;
+5. Inicialize o Laravel Sail
+    ```sh
+    ./vendor/bin/sail up
+    ```
 
-## Bônus
+6. Criar as chaves do projeto
+    ```sh
+    ./vendor/bin/sail artisan key:generate
+    ```
 
-- API Rest JSON para todos os CRUDS listados acima.
-- Permitir deleção em massa de itens nos CRUDs.
-- Permitir que o usuário mude o número de itens por página.
-- Implementar autenticação de usuário na aplicação.
-- Testes unitários
+8. Rodar as migrações de laravel para construção do banco de dados
+    ```sh
+    ./vendor/bin/sail artisan migrate
+    ```
 
-## O que iremos analisar
+9. Rodar as seeds de laravel para popular a tabela de usarios com 10 clientes/usuarios
+    ```sh
+    ./vendor/bin/sail artisan db:seed
+    ```
 
-- Organização do código;
-- Aplicação de design patterns;
-- Aplicação de testes;
-- Separação de módulos e componentes;
-- Legibilidade;
-- Criação do ambiente com Docker.
+10. Instalar as dependencias de node para executar o frontend
+    ```sh
+    ./vendor/bin/sail npm install && ./vendor/bin/sail npm run dev
+    ```
 
-### Boa sorte!
+11. Entrar no site na url: localhost:8000, credenciais para login:
+    - user: test@example.com
+    - pass: 123456
+
+
+## Comandos Úteis
+
+### Parar os containers:
+    ```sh
+    ./vendor/bin/sail down
+    ```
+
+### Reconstrução de containers:
+    ```sh
+    ./vendor/bin/sail down
+    docker-compose rm -f
+    ./vendor/bin/sail build
+    ./vendor/bin/sail up -d
+    ```
+
+
+## Autor
+
+- [@kbo025](https://github.com/kbo025)
+
