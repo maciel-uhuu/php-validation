@@ -242,7 +242,7 @@ export default function Index({ auth, clients, filters }) {
                                     <tbody className="bg-white divide-y divide-gray-200">
                                         {clients.data.map((client) => (
                                             <tr key={client.id} className="hover:bg-gray-50 transition-colors duration-150">
-                                                <td className="px-6 py-4 whitespace-nowrap">
+                                                <td className="px-2 py-2 whitespace-nowrap">
                                                     <div className="flex items-center">
                                                         <input
                                                             type="checkbox"
@@ -252,10 +252,10 @@ export default function Index({ auth, clients, filters }) {
                                                         />
                                                     </div>
                                                 </td>
-                                                <td className="px-6 py-4 whitespace-nowrap">
+                                                <td className="px-1 py-4 whitespace-nowrap">
                                                     <div className="flex items-center">
-                                                        <div className="flex-shrink-0 h-10 w-10">
-                                                            <div className="h-10 w-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
+                                                        <div className="flex-shrink-0 h-7 w-7">
+                                                            <div className="h-7 w-7 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center">
                                                                 <span className="text-sm font-medium text-white">
                                                                     {client.name.charAt(0).toUpperCase()}
                                                                 </span>
@@ -268,18 +268,18 @@ export default function Index({ auth, clients, filters }) {
                                                         </div>
                                                     </div>
                                                 </td>
-                                                <td className="px-6 py-4 whitespace-nowrap">
+                                                <td className="px-4 py-4 whitespace-nowrap">
                                                     <div className="text-sm text-gray-900">{client.email}</div>
                                                 </td>
-                                                <td className="px-6 py-4 whitespace-nowrap">
+                                                <td className="px-4 py-4 whitespace-nowrap">
                                                     <div className="text-sm text-gray-900">{client.phone}</div>
                                                 </td>
-                                                <td className="px-6 py-4 whitespace-nowrap">
+                                                <td className="px-4 py-4 whitespace-nowrap">
                                                     <div className="text-sm text-gray-900">
                                                         {new Date(client.birth_date).toLocaleDateString('pt-BR')}
                                                     </div>
                                                 </td>
-                                                <td className="px-6 py-4 whitespace-nowrap">
+                                                <td className="px-4 py-4 whitespace-nowrap">
                                                     <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
                                                         client.is_active 
                                                             ? 'bg-green-100 text-green-800' 
@@ -293,7 +293,7 @@ export default function Index({ auth, clients, filters }) {
                                                         </div>
                                                     </span>
                                                 </td>
-                                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                                <td className="px-2 py-2 whitespace-nowrap text-sm font-medium">
                                                     <div className="flex items-center space-x-2">
                                                         <Link
                                                             href={route('clients.show', client.id)}

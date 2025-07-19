@@ -18,16 +18,18 @@ class ClientsController extends Controller
         $query->filter($request->only(['search', 'status']));
 
         // Ordenação
-        $sortBy = $request->get('sort_by', 'name');
-        $sortOrder = $request->get('sort_order', 'asc');
+        $sortBy = $request->get('sort_by', 'created_at');
+        $sortOrder = $request->get('sort_order', 'desc');
         
-        if (in_array($sortBy, ['name', 'email', 'phone', 'birth_date', 'is_active', 'created_at'])) {
+        if (in_array($sortBy, ['name', 'email', 'phone', 'birth_date', 'is_active'])) {
             $query->orderBy($sortBy, $sortOrder);
+        }else{
+            $query->orderBy('created_at', 'desc');
         }
-
         // Paginação
         $perPage = $request->get('per_page', 20);
-        $clients = $query->paginate($perPage)->withQueryString();
+        $clients = $query->paginate($perPage)
+        ->withQueryString();
 
         return Inertia::render('Clients/Index', [
             'clients' => $clients,
@@ -42,24 +44,17 @@ class ClientsController extends Controller
 
     public function store(StoreClientRequest $request)
     {
-        // Admin pode criar sem reCAPTCHA, mas precisa passar o campo is_active
         $data = $request->validated();
-        
-        // Remove reCAPTCHA se estiver no array (admin não precisa)
         unset($data['g-recaptcha-response']);
-        
-        // Se não foi informado is_active, define como true (admin criando)
         if (!isset($data['is_active'])) {
             $data['is_active'] = true;
         }
-
         Clients::create($data);
-
         return redirect()->route('clients.index')
             ->with('success', 'Cliente criado com sucesso!');
     }
 
-    public function show(Client $client)
+    public function show(Clients $client)
     {
         return Inertia::render('Clients/Show', [
             'client' => $client
@@ -77,7 +72,6 @@ class ClientsController extends Controller
     {
         $data = $request->validated();
         
-        // Se não informou senha, remove do array
         if (empty($data['password'])) {
             unset($data['password']);
         }
