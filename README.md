@@ -1,63 +1,48 @@
-# php-validation
-Teste Técnico
 
-# Teste para à vaga de Desenvolvedor Full Stack
+## About Laravel
 
-Olá caro desenvolvedor, nesse teste analisaremos seu conhecimento geral e inclusive velocidade de desenvolvimento.
+### Clone the repository
 
-## Instruções
+### Copy the .env file
+cp .env.example .env
 
-O desafio consiste em implementar uma aplicação web utilizando o framework PHP Laravel, um banco de dados relacional (Mysql ou Postgres), que terá como finalidade o cadastro de clientes em nossa base de dados.
+### Generate the APP_KEY
+php artisan key:generate
 
-Sua aplicação deve possuir:
+### Configure reCAPTCHA
+[Acesse o Google reCAPTCHA](https://cloud.google.com/security/products/recaptcha)
+### Configure reCAPTCHA and hostname in .env file (APP_URL) 
+RECAPTCHA_SITE_KEY=
+RECAPTCHA_SECRET_KEY=
 
-- CRUD de clientes:
-  - Criar, editar, excluir e listar cadastros.
-- Um cliente pode se cadastrar apenas uma vez e com verificação de recaptcha no momento do cadastro.
-- Deve ser ser possível "ativar" e "desativar" o cliente, evitando assim no caso de ¨desativar¨ o mesmo que ele não consiga logar na aplicação.
-- Cada CRUD:
-  - Deve ser filtrável e ordenável por qualquer campo, e possuir paginação de 20 itens.
-  - Deve possuir formulários para criação e atualização de seus cadastros.
-  - Deve permitir a deleção de qualquer cliente.
-  - Implementar validações de campos obrigatórios e tipos de dados.
+### Install dependencies
+php artisan optimize
+composer install
+npm install
+npm run build
 
-## Banco de dados
+### Run the docker-compose
+docker-compose up -d
 
-- O banco de dados deve ser criado ou editado utilizando Migrations do framework Laravel.
+### Set the permissions and run migrations
+docker-compose exec laravel.test bash
 
-## Tecnologias a serem utilizadas
+chmod -R 775 /var/www/html/bootstrap/cache
+chmod -R 775 /var/www/html/storage
 
-Devem ser utilizadas as seguintes tecnologias:
+php artisan migrate
+php artisan db:seed
 
-- HTML
-- CSS
-- Javascript
-- Framework Laravel (PHP)
-- Docker (construção do ambiente de desenvolvimento)
-- Mysql ou Postgres
+### Access the application
 
-## Entrega
+URL: http://localhost
+### Admin: adm@uhuu.com
+### Senha: 123456789
 
-- Para iniciar o teste, faça um fork deste repositório; **Se você apenas clonar o repositório não vai conseguir fazer push.**
-- Crie uma branch com o seu nome completo;
-- Altere o arquivo README.md com as informações necessárias para executar o seu teste (comandos, migrations, seeds, etc);
-- Depois de finalizado, envie-nos o pull request;
+### Seed Clientes
 
-## Bônus
+Quantidade: 50 clientes
+Status: 80% ativos, 20% inativos
+Senha padrão: 123456789
 
-- API Rest JSON para todos os CRUDS listados acima.
-- Permitir deleção em massa de itens nos CRUDs.
-- Permitir que o usuário mude o número de itens por página.
-- Implementar autenticação de usuário na aplicação.
-- Testes unitários
 
-## O que iremos analisar
-
-- Organização do código;
-- Aplicação de design patterns;
-- Aplicação de testes;
-- Separação de módulos e componentes;
-- Legibilidade;
-- Criação do ambiente com Docker.
-
-### Boa sorte!
