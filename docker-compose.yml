@@ -1,0 +1,77 @@
+services:
+    testetecnico:
+        container_name: testetecnico
+        build:
+            context: .
+            dockerfile: Dockerfile
+        working_dir: /var/www/
+        volumes:
+            - ./:/var/www/
+        restart: unless-stopped
+        ports:
+            - "5173:5173"
+        depends_on:
+            - postgres
+            - redis
+            - nginx
+        networks:
+            - testetecnico
+
+    nginx:
+        image: nginx:alpine
+        container_name: nginx_scg
+        restart: always
+        ports:
+            - "80:80"
+        volumes:
+            - ./public:/var/www/public
+            - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf
+            - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+        networks:
+            - testetecnico
+
+    postgres:
+        container_name: postgres_testetecnico
+        image: postgres:latest
+        restart: always
+        ports:
+            - "5432:5432"
+        env_file:
+            - .env
+        volumes:
+            - pgsql-testetecnico:/var/lib/postgresql/data
+        environment:
+            POSTGRES_DB: ${DB_DATABASE}
+            POSTGRES_USER: ${DB_USERNAME}
+            POSTGRES_PASSWORD: ${DB_PASSWORD}
+            PGDATA: /var/lib/postgresql/data/pgdata  # Evita corrupção de dados
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME}"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+        networks:
+            - testetecnico
+        command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf"]
+        entrypoint: ["/bin/bash", "-c", "docker-entrypoint.sh postgres & sleep 5 && psql -U $DB_USERNAME -d $DB_DATABASE -c 'ALTER USER \"$DB_USERNAME\" WITH SUPERUSER;' && wait"]
+
+    redis:
+        container_name: redis_testetecnico
+        image: redis:latest
+        volumes:
+            - redis-testetecnico:/data
+        networks:
+            - testetecnico
+
+volumes:
+    pgsql-testetecnico:
+        driver: local
+        name: pgsql-testetecnico
+    redis-testetecnico:
+        driver: local
+        name: redis-testetecnico
+
+networks:
+    testetecnico:
+        driver: bridge
+        name: testetecnico
